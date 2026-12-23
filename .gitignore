@@ -1,5 +1,25 @@
-.venv/
-__pycache__/
-*.pyc
-.env
-.vercel/
+# cat >> .gitignore <<'EOF'
+
+# # Python
+# .venv/
+# __pycache__/
+# *.pyc
+# .pytest_cache/
+
+# # React
+# node_modules/
+# dist/
+# .vite/
+
+# # Secrets
+# .env
+# .env.*
+# !.env.example
+
+# # Deployment
+# .vercel/
+
+# # System
+# .DS_Store
+# Thumbs.db
+# EOF
