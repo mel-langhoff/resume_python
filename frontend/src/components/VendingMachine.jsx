@@ -116,28 +116,133 @@ function isExternal(bottle) {
   return bottle.url.startsWith('https://')
 }
 
+// All desktop measurements are in the original 16:9 photo coordinates.
+const dropBoundary = 76.3
+const doorBox = { left: 40.3, top: 85, width: 19.4, height: 11 }
+
 function getMobileTrajectory(button, compartment) {
   const image = button.querySelector('img')
   const start = (image || button).getBoundingClientRect()
+  const shelf = image?.parentElement?.getBoundingClientRect()
   const door = compartment?.getBoundingClientRect()
   const centerX = window.innerWidth / 2
   const centerY = window.innerHeight / 2
+  const doorX = door ? door.left + door.width / 2 : centerX
+  const doorY = door ? door.top + door.height / 2 : centerY
   const endScale = Math.min(
     3.1,
     (window.innerWidth * 0.82) / Math.max(start.width, 1),
     (window.innerHeight * 0.65) / Math.max(start.height, 1)
+  )
+  // The bottle has rotated 90 degrees: its former height becomes its width.
+  const doorScale = Math.min(
+    0.65,
+    (door?.width || 200) * 0.78 / Math.max(start.height, 1),
+    (door?.height || 55) * 0.66 / Math.max(start.width, 1)
   )
   return {
     x: start.left + start.width / 2,
     y: start.top + start.height / 2,
     width: start.width,
     height: start.height,
-    doorX: door ? door.left + door.width / 2 : centerX,
-    doorY: Math.min(window.innerHeight - 36, door ? door.top + door.height / 2 : window.innerHeight - 36),
+    shelfY: shelf?.bottom ?? start.bottom,
+    doorX,
+    doorY,
+    doorScale,
+    doorTop: door?.top ?? doorY - 25,
+    doorBottom: door?.bottom ?? doorY + 25,
+    doorLeft: door?.left ?? doorX - 100,
+    doorRight: door?.right ?? doorX + 100,
     centerX,
     centerY,
     endScale: Math.max(0.5, endScale),
   }
+}
+
+// Three physical stages. The first two use stationary clipping masks, not
+// animated opacity. The last begins with exactly the same pose as stage two.
+function DispensingBottle({ bottle, onComplete, imageRef }) {
+  const [stage, setStage] = useState('drop')
+  const p = bottle.mobileTrajectory
+  const mobile = Boolean(p)
+  const prefix = mobile ? 'mobile-dispensing-bottle' : 'dispensing-bottle'
+  const v = n => mobile ? n : `${n}%`
+  const x = p?.x ?? bottle.x
+  const y = p?.y ?? bottle.y - 19
+  const boundary = p?.shelfY ?? dropBoundary
+  const height = p?.height ?? 38
+  const doorX = p?.doorX ?? doorBox.left + doorBox.width / 2
+  const doorY = p?.doorY ?? doorBox.top + doorBox.height / 2
+  const doorScale = p?.doorScale ?? 0.4
+  const bounce = mobile ? 3 : 0.65
+  const viewportHeight = typeof window !== 'undefined' ? window.innerHeight : 0
+  const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 0
+  const px = n => `${Math.max(0, n)}px`
+  const dropClip = mobile
+    ? `inset(0 0 ${px(viewportHeight - boundary)} 0)`
+    : `inset(0 0 ${100 - dropBoundary}% 0)`
+  const doorClip = mobile
+    ? `inset(${px(p.doorTop + 3)} ${px(viewportWidth - p.doorRight + 3)} ${px(viewportHeight - p.doorBottom + 3)} ${px(p.doorLeft + 3)})`
+    : `inset(${doorBox.top}% ${100 - doorBox.left - doorBox.width}% ${100 - doorBox.top - doorBox.height}% ${doorBox.left}%)`
+
+  let initial, animate, transition, clip, next
+  if (stage === 'drop') {
+    clip = dropClip
+    initial = { left: v(x), top: v(y), rotate: 0, scale: 1 }
+    animate = {
+      left: v(x),
+      // Get the entire bottle, including its cap, behind the shelf.
+      top: [v(y), v(y - height * 0.025), v(boundary + height * 0.6)],
+      rotate: [0, -3, 7],
+      scale: 1,
+    }
+    transition = { duration: 0.86, times: [0, 0.17, 1], ease: ['easeOut', 'easeIn'] }
+    next = () => setStage('chute')
+  } else if (stage === 'chute') {
+    clip = doorClip
+    const entry = (p?.doorTop ?? doorBox.top) - (p?.width ?? 20) * doorScale * 0.65 - (mobile ? 4 : 1)
+    initial = { left: v(doorX), top: v(entry), rotate: 90, scale: doorScale }
+    animate = {
+      left: v(doorX),
+      top: [v(entry), v(entry), v(doorY + bounce), v(doorY)],
+      rotate: [90, 90, 94, 90],
+      scale: doorScale,
+    }
+    transition = { duration: 0.65, times: [0, 0.34, 0.83, 1], ease: ['linear', 'easeIn', 'easeOut'] }
+    next = () => setStage('emerge')
+  } else {
+    initial = { left: v(doorX), top: v(doorY), rotate: 90, scale: doorScale }
+    animate = {
+      left: v(p?.centerX ?? 50),
+      top: v(p?.centerY ?? 50),
+      rotate: bottle.impactRotation,
+      scale: p?.endScale ?? 2.8,
+    }
+    transition = { duration: 0.69, ease: 'easeInOut' }
+    next = onComplete
+  }
+
+  return (
+    <div
+      className={`dispense-layer ${mobile ? 'dispense-layer-mobile' : ''}`}
+      style={{ clipPath: clip ?? 'none' }}
+      aria-hidden="true"
+    >
+      <motion.img
+        key={stage}
+        ref={imageRef}
+        className={prefix}
+        src={bottle.image}
+        alt=""
+        draggable={false}
+        style={mobile ? { width: p.width, height: p.height } : undefined}
+        initial={initial}
+        animate={animate}
+        transition={transition}
+        onAnimationComplete={next}
+      />
+    </div>
+  )
 }
 
 function MobileMachine({ selected, onSelect, compartment, soundEnabled, onToggleSound }) {
@@ -174,8 +279,8 @@ function MobileMachine({ selected, onSelect, compartment, soundEnabled, onToggle
         <motion.div
           className="mobile-dispenser-flap"
           initial={false}
-          animate={{ rotateX: selected ? -76 : 0 }}
-          transition={{ duration: 0.45, delay: selected ? 0.85 : 0 }}
+          animate={{ rotateX: selected ? [0, 0, -85, -85, 0] : 0 }}
+          transition={{ duration: selected ? 2.2 : 0.2, times: selected ? [0, 0.35, 0.5, 0.8, 1] : undefined }}
         >
           PUSH
         </motion.div>
@@ -184,7 +289,7 @@ function MobileMachine({ selected, onSelect, compartment, soundEnabled, onToggle
   )
 }
 
-export default function VendingMachine() {
+export default function VendingMachine({ onBottleNavigate }) {
   const [selected, setSelected] = useState(null)
   const [mobile, setMobile] = useState(isMobileViewport)
   const [soundEnabled, setSoundEnabled] = useState(readSoundPreference)
@@ -193,6 +298,7 @@ export default function VendingMachine() {
   const navigate = useNavigate()
   const reducedMotion = useReducedMotion()
   const compartment = useRef(null)
+  const animatedBottle = useRef(null)
   const timer = useRef(null)
   const busy = useRef(false)
   const fallbackLink = useRef(null)
@@ -220,9 +326,19 @@ export default function VendingMachine() {
       setExternalFallback(null)
       setMobile(event.matches)
     }
+    function cancelMobileMotion() {
+      if (query.matches && busy.current) {
+        clearTimeout(timer.current)
+        timer.current = null
+        busy.current = false
+        setSelected(null)
+      }
+    }
     query.addEventListener('change', handleResize)
+    window.addEventListener('resize', cancelMobileMotion)
     return () => {
       query.removeEventListener('change', handleResize)
+      window.removeEventListener('resize', cancelMobileMotion)
       clearTimeout(timer.current)
     }
   }, [])
@@ -286,6 +402,13 @@ export default function VendingMachine() {
     }
 
     busy.current = true
+    if (mobile && compartment.current) {
+      // Short screens may need to reveal the actual collection door first.
+      const door = compartment.current.getBoundingClientRect()
+      if (door.bottom > window.innerHeight || door.top < 0) {
+        compartment.current.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      }
+    }
     setSelected({
       ...bottle,
       impactRotation: Math.random() * 100 - 50,
@@ -306,11 +429,25 @@ export default function VendingMachine() {
     clearTimeout(timer.current)
     timer.current = setTimeout(() => {
       timer.current = null
+      // Keep the final bottle on screen; hand its exact pose to App before
+      // navigating. Do not clear selected on the internal route handoff.
+      const image = animatedBottle.current
+      if (!isExternal(bottle) && onBottleNavigate && image) {
+        const rect = image.getBoundingClientRect()
+        onBottleNavigate(bottle, {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2,
+          width: image.offsetWidth,
+          height: image.offsetHeight,
+          scale: bottle.mobileTrajectory?.endScale ?? 2.8,
+          rotate: bottle.impactRotation,
+          mobile: Boolean(bottle.mobileTrajectory),
+        })
+        return
+      }
       finishBottle(bottle)
-    }, 1500)
+    }, isExternal(bottle) ? 1500 : 500)
   }
-
-  const path = selected?.mobileTrajectory
 
   if (!assetsReady) return <BottleCapLoader />
 
@@ -322,26 +459,8 @@ export default function VendingMachine() {
             <MobileMachine selected={selected} onSelect={handleSelect} compartment={compartment} soundEnabled={soundEnabled} onToggleSound={toggleSound} />
           </div>
 
-          {selected && path && (
-            <motion.img
-              key={selected.id}
-              className="mobile-dispensing-bottle"
-              src={selected.image}
-              alt=""
-              aria-hidden="true"
-              draggable={false}
-              style={{ width: path.width, height: path.height }}
-              initial={{ left: path.x, top: path.y, rotate: 0, scale: 1, opacity: 1 }}
-              animate={{
-                left: [path.x, path.x, path.doorX, path.doorX, path.doorX, path.centerX],
-                top: [path.y, path.y + 40, path.doorY, path.doorY, path.doorY, path.centerY],
-                rotate: [0, 12, 90, 90, 90, selected.impactRotation],
-                scale: [1, 0.9, 0.4, 0.4, 0.4, path.endScale],
-                opacity: [1, 0, 0, 0, 1, 1],
-              }}
-              transition={{ duration: 2.2, times: [0, 0.2, 0.4, 0.5, 0.65, 1], ease: 'easeInOut' }}
-              onAnimationComplete={() => holdAndOpen(selected)}
-            />
+          {selected && selected.mobileTrajectory && (
+            <DispensingBottle key={selected.id} bottle={selected} imageRef={animatedBottle} onComplete={() => holdAndOpen(selected)} />
           )}
         </>
       ) : (
@@ -361,33 +480,7 @@ export default function VendingMachine() {
           <DispenserDoor active={Boolean(selected)} />
 
           {selected && (
-            <motion.img
-              key={selected.id}
-              className="dispensing-bottle"
-              src={selected.image}
-              alt={selected.id}
-              draggable={false}
-              initial={{
-                left: `${selected.x}%`,
-                top: `${selected.y - 19}%`,
-                rotate: 0,
-                scale: 1,
-                opacity: 1,
-              }}
-              animate={{
-                left: [`${selected.x}%`, `${selected.x}%`, '50%', '50%', '50%', '50%'],
-                top: [`${selected.y - 19}%`, `${selected.y - 5}%`, '90%', '90%', '90%', '50%'],
-                rotate: [0, 12, 90, 90, 90, selected.impactRotation],
-                scale: [1, 0.9, 0.4, 0.4, 0.4, 2.8],
-                opacity: [1, 0, 0, 0, 1, 1],
-              }}
-              transition={{
-                duration: 2.2,
-                times: [0, 0.2, 0.4, 0.5, 0.65, 1],
-                ease: 'easeInOut',
-              }}
-              onAnimationComplete={() => holdAndOpen(selected)}
-            />
+            <DispensingBottle key={selected.id} bottle={selected} imageRef={animatedBottle} onComplete={() => holdAndOpen(selected)} />
           )}
         </div>
       )}

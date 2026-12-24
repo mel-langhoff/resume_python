@@ -46,3 +46,54 @@ body {
 .return-button:hover {
   background: #eee;
 }
+/* Keep the dispensed bottle above both routes during the page handoff. */
+.portfolio-route-content { display: contents; }
+.bottle-route-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+}
+.bottle-route-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, #24364a, #080d15 76%);
+  transition: opacity 380ms ease;
+}
+.bottle-route-image {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(var(--handoff-rotation)) scale(var(--handoff-scale));
+  transition: transform 360ms cubic-bezier(.55,.05,.75,.4);
+}
+.bottle-route-loading {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  color: #fff5df;
+  border-radius: 4px;
+  background: #080d15d9;
+  font: 700 11px/1.4 Arial, sans-serif;
+  text-align: center;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bottle-route-revealing { pointer-events: none; }
+.bottle-route-revealing .bottle-route-backdrop { opacity: 0; }
+.bottle-route-revealing .bottle-route-loading { visibility: hidden; }
+.bottle-route-revealing .bottle-route-image {
+  transform: translate(-50%, -155dvh) rotate(var(--handoff-rotation)) scale(var(--handoff-scale));
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottle-route-backdrop, .bottle-route-image { transition: none; }
+}

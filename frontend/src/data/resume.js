@@ -1,7 +1,6 @@
-// Content synchronized with the supplied December 2026 résumé PDF.
+// Portfolio résumé data — revised from the supplied December 2026 draft.
 // The interests list is supplemental portfolio content retained from the previous page.
-export const profile = 'Hands-on, bilingual technical leader bridging enterprise software delivery and full-stack development. Experienced in ERP and SaaS implementations for Fortune 500 clients, global SAP cloud migrations, and Agile delivery. Combines cross-functional leadership with technical expertise in workflow automation, REST APIs, and AI-enabled applications using Python, Ruby on Rails, and React.'
-
+export const profile = 'Bilingual technical project manager and full-stack developer with experience leading enterprise software delivery, ERP and SaaS implementations for Fortune 500 clients, global SAP cloud migrations, and Agile initiatives. Combines cross-functional leadership and hands-on engineering across workflow automation, REST APIs, and AI-enabled applications using Python, Ruby on Rails, and React.'
 export const coreSkills = [
   'Technical project & product management',
   'Agile delivery',
@@ -17,66 +16,99 @@ export const coreSkills = [
 
 export const experience = [
   {
-    company: 'Mountainview Consulting',
-    role: 'Technical Project Management Consultant',
-    location: 'Remote',
-    date: 'September 2024 – Present',
-    bullets: [
-      'Deliver technical consulting and software development initiatives across Ruby on Rails applications, RESTful API integrations, microservices, and business process automation.',
-      'Develop Ruby-based automation and integrate internal APIs to streamline authentication workflows, contributing to a 12% increase in engineering velocity.',
-      'Translate client requirements into actionable technical deliverables, independently coordinating implementation, troubleshooting, and delivery within established software architectures.'
+    "company": "Mountainview Consulting",
+    "role": "Technical Project Management Consultant",
+    "location": "Remote",
+    "date": "September 2024 – Present",
+    "bullets": [
+      "Manage technical delivery and software development across Ruby on Rails applications, RESTful API integrations, backend services, and business process automation.",
+      "Translate business requirements into actionable technical deliverables, coordinating implementation, testing, troubleshooting, and delivery.",
+      "Evaluate application workflows for automation opportunities and develop reusable backend components to improve maintainability and reduce code duplication.",
+      "Develop Ruby-based automation and integrate APIs to streamline authentication workflows, improve interoperability, and reduce manual processing.",
+      "Investigate application errors and integration failures using system logs, API responses, and database records to identify root causes and implement corrective solutions.",
+      "Maintain technical documentation on system dependencies, integration requirements, authentication workflows, and implementation decisions to support ongoing development."
     ]
   },
   {
-    company: 'Turing School of Software & Design',
-    role: 'Backend Engineering Certification',
-    location: 'Remote',
-    date: 'October 2023 – September 2024',
-    bullets: [
-      'Completed an intensive 1,500-hour software engineering program at an ACCET-accredited institution, specializing in Ruby on Rails, PostgreSQL, REST APIs, object-oriented programming, test-driven development with RSpec, and CI/CD workflows.'
+    "company": "Turing School of Software & Design",
+    "role": "Backend Engineering Certification",
+    "location": "Remote",
+    "date": "October 2023 – September 2024",
+    "bullets": [
+      "Completed an intensive 1,500-hour backend software engineering program at an ACCET-accredited institution, specializing in Ruby on Rails, PostgreSQL, REST API development, object-oriented programming, and test-driven development.",
+      "Built Ruby on Rails applications using MVC architecture, ActiveRecord, relational data models, and RESTful endpoints to deliver application requirements.",
+      "Designed relational database schemas, established model associations, and implemented data validation and queries to support application functionality and data integrity.",
+      "Applied object-oriented programming, modular design, and refactoring techniques to improve code organization, maintainability, and reusability.",
+      "Practiced test-driven development with RSpec and API testing tools, writing automated tests to validate functionality, identify defects, and prevent regressions.",
+      "Integrated external APIs and third-party services and used Git, feature branches, pull requests, and CI/CD workflows to support collaborative development.",
+      "Collaborated in Agile teams through sprint planning, pair programming, and peer code reviews; diagnosed application errors using stack traces, automated tests, and database queries."
     ]
   },
   {
-    company: 'Xcel Energy',
-    role: 'IT Project Manager (Contract)',
-    location: 'Remote',
-    date: 'July 2022 – July 2023',
-    bullets: [
-      'Streamlined delivery processes by automating Jira workflows and introducing standardized Agile practices, reducing project lifecycles by 10%.',
-      'Led system architecture and energy savings initiative projects, improving team operational efficiency by 26% through Agile coordination and delivery improvements.',
-      'Designed and implemented Jira onboarding and training materials to accelerate employee adoption and standardize project management practices.'
+    "company": "Xcel Energy",
+    "role": "IT Project Manager (Contract)",
+    "location": "Remote",
+    "date": "July 2022 – July 2023",
+    "bullets": [
+      "Reduced project lifecycles by 10% by automating Jira workflows, standardizing Agile practices, and streamlining enterprise technology delivery.",
+      "Led system architecture and energy efficiency initiatives, improving team operational efficiency by 26% through structured Agile delivery and cross-functional coordination.",
+      "Aligned enterprise architecture teams, engineering contributors, and business stakeholders on technical requirements, project objectives, and implementation priorities.",
+      "Facilitated requirements workshops and planning sessions to define project scope, clarify deliverables, identify dependencies, and align stakeholder expectations.",
+      "Configured Jira workflows, dashboards, issue types, and reporting structures to track delivery progress, increase visibility, and support data-driven decisions.",
+      "Established consistent project governance through risk registers, dependency tracking, issue management, and early identification of delivery bottlenecks.",
+      "Standardized project documentation, status reporting, and stakeholder communications to strengthen transparency and accountability across technical initiatives.",
+      "Designed Jira onboarding documentation and training materials to accelerate employee adoption, reinforce Agile methodologies, and standardize delivery practices."
     ]
   },
   {
-    company: 'Sling TV',
-    role: 'Program Manager (Contract)',
-    location: 'Denver, CO',
-    date: 'February 2022 – July 2022',
-    bullets: [
-      'Managed rollout of Agile/Scrum delivery frameworks across Dish Media and Sling TV teams to streamline IT and advertising project execution.',
-      'Improved team productivity by 15% by building custom Rally reporting dashboards to track real-time delivery metrics.'
+    "company": "Sling TV",
+    "role": "Program Manager (Contract)",
+    "location": "Denver, CO",
+    "date": "February 2022 – July 2022",
+    "bullets": [
+      "Managed the rollout of Agile and Scrum delivery frameworks across Dish Media and Sling TV, standardizing execution of IT and advertising technology initiatives.",
+      "Improved team productivity by 15% by developing custom Rally dashboards that tracked real-time delivery metrics, project progress, and execution bottlenecks.",
+      "Facilitated sprint planning, retrospectives, and backlog refinement to align engineering priorities, manage deliverables, and support continuous improvement.",
+      "Established consistent Agile performance metrics and reporting practices to improve visibility into team productivity and program delivery.",
+      "Coordinated dependencies across advertising technology systems, engineering teams, and business stakeholders to align implementation priorities and program objectives.",
+      "Translated technical delivery information into actionable program reports and executive updates, highlighting milestones, risks, dependencies, and implementation progress.",
+      "Coached teams on Scrum practices, workflow management, and continuous process improvement to support Agile adoption.",
+      "Established consistent program management practices across interconnected IT and advertising technology initiatives to improve accountability, stakeholder alignment, and delivery predictability."
     ]
   },
   {
-    company: 'Crocs',
-    role: 'SAP Project Manager (Contract)',
-    location: 'Niwot, CO',
-    date: 'September 2019 – April 2020',
-    bullets: [
-      'Led day-to-day execution of a global SAP HANA Enterprise Cloud migration, coordinating 45 cross-functional contributors across engineering, infrastructure, business operations, and external vendors.',
-      'Managed enterprise testing, including UAT, integration testing, regression testing, defect resolution, and stakeholder sign-offs, while coordinating cutover planning and production readiness.',
-      'Oversaw project schedules, technical dependencies, risk mitigation, vendor deliverables, and executive reporting across international teams to support enterprise modernization and security objectives.'
+    "company": "Crocs",
+    "role": "SAP Project Manager (Contract)",
+    "location": "Niwot, CO",
+    "date": "September 2019 – April 2020",
+    "bullets": [
+      "Led day-to-day execution of a global SAP HANA Enterprise Cloud migration, coordinating 45 contributors across engineering, infrastructure, business operations, and external vendors in support of modernization and security objectives.",
+      "Managed interconnected technical workstreams, aligning infrastructure requirements, application dependencies, business requirements, and vendor deliverables throughout the migration.",
+      "Directed enterprise testing across SAP functional areas, including user acceptance testing (UAT), integration testing, regression testing, defect resolution, and stakeholder validation.",
+      "Coordinated cutover planning and production readiness, defining task ownership, implementation dependencies, readiness criteria, and stakeholder sign-off requirements.",
+      "Managed integrated schedules, technical dependencies, risk registers, and issue resolution across international teams to minimize potential business disruption.",
+      "Facilitated technical discussions among enterprise architects, infrastructure engineers, SAP specialists, and external hosting providers to address migration requirements and implementation challenges.",
+      "Maintained centralized defect tracking and testing progress reports, coordinating issue prioritization, remediation, and validation with technical and business stakeholders.",
+      "Supported contingency planning, recovery procedures, post-migration hypercare planning, and operational handoffs to promote business continuity and production stability.",
+      "Delivered executive updates on migration progress, critical milestones, technical risks, vendor performance, and production readiness."
     ]
   },
   {
-    company: 'Sovos Compliance',
-    role: 'Technical Project Manager',
-    location: 'Atlanta, GA',
-    date: 'April 2017 – January 2019',
-    bullets: [
-      'Managed up to 25 concurrent ERP and SaaS implementations for Fortune 500 clients during the rollout of new Mexican tax regulations, achieving 94% on-time delivery from project initiation through production deployment.',
-      'Translated complex tax legislation into technical requirements, configured SAP systems, mapped XML data, and troubleshot integration issues alongside developers and client tax departments.',
-      'Led predominantly Spanish-language client engagements, technical training, user acceptance testing, and post-production support, contributing to a 34% increase in client satisfaction.'
+    "company": "Sovos Compliance",
+    "role": "Technical Project Manager",
+    "location": "Atlanta, GA",
+    "date": "April 2017 – January 2019",
+    "bullets": [
+      "Managed up to 25 concurrent ERP and SaaS implementations for Fortune 500 clients during the rollout of new Mexican tax regulations, achieving 94% on-time delivery from initiation through production deployment.",
+      "Translated Mexican tax legislation and government-mandated electronic reporting specifications into technical requirements, aligning software functionality with regulatory obligations and client business processes.",
+      "Configured SAP systems and mapped XML data for electronic invoicing, electronic accounting, accounts payable, and electronic payment receipts (Complemento de Pagos).",
+      "Developed client-specific implementation plans based on ERP architecture, integration requirements, financial workflows, regulatory deadlines, and organizational dependencies.",
+      "Analyzed SAP financial data, XML validation errors, and mapping discrepancies to identify integration failures, troubleshoot technical issues, and support regulatory compliance.",
+      "Collaborated with developers, SAP specialists, client tax departments, and finance teams to resolve defects, clarify functional requirements, and coordinate implementation activities.",
+      "Served as a primary bilingual client contact, leading predominantly Spanish-language requirements discussions, technical consultations, implementation meetings, and stakeholder communications.",
+      "Coordinated user acceptance testing, defect resolution, production deployment, and post-production support to validate functionality and regulatory compliance.",
+      "Developed reusable technical documentation, implementation guidelines, configuration instructions, and training materials to standardize onboarding and support system maintenance.",
+      "Coordinated implementation updates as Mexican government specifications evolved, managing regulatory changes and client expectations; contributed to a 34% increase in client satisfaction."
     ]
   }
 ]
@@ -142,6 +174,7 @@ export const education = [
 ]
 
 // Detailed portfolio skills inventory. Active research and experimentation are labeled separately.
+
 export const skillCategories = [
   {
     "id": "project-management",
