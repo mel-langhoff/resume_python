@@ -11,7 +11,6 @@ const pdfURL = import.meta.env.BASE_URL + pdfName
 const sections = [
   ['profile', 'B0', 'Profile'],
   ['experience', 'B1', 'Experience'],
-  ['projects', 'B2', 'Projects'],
   ['education', 'B3', 'Education'],
   ['skills', 'B4', 'Skills'],
   ['interests', 'B5', 'Interests'],
@@ -306,7 +305,7 @@ export default function Resume() {
           </div>
         </section>
         <Timeline />
-        <ProjectExperience />
+       
         <section className="cv-section" id="resume-education" tabIndex={-1}>
           <SectionHeading code="B3">Education</SectionHeading>
           <div className="cv-education-grid">{education.map(school => <article key={school.school}>

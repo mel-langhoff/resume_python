@@ -192,7 +192,6 @@ export default function Projects() {
             <p className="orange-eyebrow">MEL LANGHOFF / PROJECTS</p>
             <h1 id="orange-hero-title">Freshly squeezed.<br/><em>Locally developed.</em></h1>
             <p className="orange-tagline">100% Concentrated Problem Solving.</p>
-            <a className="orange-hero-action" href="#projects-selection" onClick={e => jump(e, 'projects-selection')}>Explore projects <span aria-hidden="true">↓</span></a>
           </div>
           <div className="orange-product" aria-hidden="true">
             <div className="orange-sun" />

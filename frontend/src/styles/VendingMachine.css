@@ -1,4 +1,4 @@
-/* Desktop: retain the existing photograph, coordinates, and animation. */
+/* Desktop: retain the existing photograph and bottle coordinates. */
 .vending-viewport {
   position: relative;
   width: 100vw;
@@ -61,6 +61,23 @@
 
 .bottle-label { display: none; }
 
+/* Fixed-in-machine mask: only the shelf's visible area or door opening
+   can show the animated bottle. The photo itself never moves or fades. */
+.dispense-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+.dispense-layer-mobile {
+  position: fixed;
+  inset: 0;
+}
+.vending-viewport.vending-mobile.vending-active {
+  overflow: hidden;
+  touch-action: none;
+}
+
 .dispensing-bottle {
   position: absolute;
   height: 38%;
@@ -69,7 +86,7 @@
   transform-origin: center;
   z-index: 1000;
   pointer-events: none;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .dispenser-compartment {
@@ -289,13 +306,14 @@
 }
 
 .mobile-dispensing-bottle {
-  position: fixed;
+  position: absolute;
   translate: -50% -50%;
   transform-origin: center;
   object-fit: contain;
+  object-position: bottom center;
   z-index: 1000;
   pointer-events: none;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 /* Explicit link fallback for browsers that block delayed new tabs. */

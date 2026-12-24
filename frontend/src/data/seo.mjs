@@ -35,6 +35,11 @@ export const pageSEO = Object.freeze({
     title: 'DREM.MEL Art Gallery | Mel Langhoff — Hand Engraved Glass',
     description: 'Explore DREM.MEL, Mel Langhoff’s collection of hand-engraved glass, pyrography, and mixed media art handmade in Colorado.',
   },
+  '/backroom': {
+    label: 'Backroom',
+    title: 'The Backroom | Code Schnibbles by Mel Langhoff',
+    description: 'A retro interactive coding workshop with browser-based computer vision, text analysis, regular expressions, JSON, sorting algorithms, palettes and Git Bash experiments.',
+  },
   '/contact': {
     label: 'Contact',
     title: 'Contact Mel Langhoff | Employment & Creative Collaborations',
