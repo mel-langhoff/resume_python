@@ -1,0 +1,149 @@
+/* Everything is scoped to the About page; the vending machine CSS stays intact. */
+.cherry-page {
+  --cherry: #9d1630;
+  --deep: #57091b;
+  --cream: #fff4df;
+  --ink: #202b35;
+  --line: #c9a984;
+  min-height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: left;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.cherry-page *, .cherry-page *::before, .cherry-page *::after { box-sizing: border-box; }
+.cherry-page a { color: inherit; text-decoration: none; }
+.cherry-page button { font: inherit; color: inherit; cursor: pointer; }
+.cherry-page :is(button,a):focus-visible { outline: 3px solid #db9f3f; outline-offset: 4px; }
+.cherry-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  padding: 17px clamp(18px,4vw,64px);
+  color: #fff4df; background: #192a3c;
+  border-bottom: 4px solid #d3a65c;
+  font: 700 12px/1.5 Arial,sans-serif; text-transform: uppercase; letter-spacing: .11em;
+}
+.cherry-nav nav { display: flex; gap: 1.7rem; flex-wrap: wrap; }
+.cherry-nav a:hover { color: #f4bb68; }
+.cherry-brand { font: italic bold clamp(16px,2vw,24px)/1 Georgia,serif; letter-spacing: .01em; }
+.cherry-showcase { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); align-items: start; }
+.cherry-stage {
+  position: sticky; top: 61px;
+  min-height: calc(100dvh - 61px); display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; padding: clamp(20px,3vw,46px);
+  background: radial-gradient(ellipse at 50% 42%, #bf4050 0, #9d1630 42%, #650b21 88%);
+  color: var(--cream);
+  border-right: 1px solid #a76b57;
+}
+.cherry-intro { align-self: flex-start; width: 100%; text-align: center; z-index: 2; }
+.cherry-intro p { font: 700 11px/1.5 Arial,sans-serif; letter-spacing: .21em; margin: 0 0 10px; }
+.cherry-intro h1 { font: italic bold clamp(42px,5.2vw,82px)/.91 Georgia,serif; letter-spacing: -.045em; margin: 0; text-shadow: 0 3px 0 #600a1c; }
+.cherry-product { width: min(100%,520px); position: relative; isolation: isolate; margin: 4px auto 0; }
+.cherry-product-halo {
+  width: 72%; aspect-ratio: 1; border: 1px solid #f1c49c52; border-radius: 50%;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-47%);
+  box-shadow: 0 0 0 14px #d2856a20,0 0 0 28px #e6ab8a13;
+}
+.cherry-bottle-stage { position: relative; z-index: 2; width: 100%; height: clamp(280px,48vh,540px); }
+.cherry-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.cherry-canvas.is-dragging { cursor: grabbing; }
+.cherry-canvas canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.cherry-platform {
+  position: absolute; left: 13%; right: 13%; bottom: 3%; height: 11%;
+  border-radius: 50%; z-index: 0; transform: translateY(24%);
+  background: linear-gradient(#eac5a0,#a76d5f 44%,#50111d 48%,#b98b72 68%,#6c2931 96%);
+  box-shadow: 0 18px 36px #29020e87;
+}
+.cherry-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cherry-fallback img { max-height: 88%; max-width: 70%; object-fit: contain; }
+.cherry-fallback p { margin: 0; font: 12px Arial,sans-serif; text-align: center; }
+.cherry-controls { display: flex; align-items: center; gap: 1rem; justify-content: center; margin-top: 16px; z-index: 3; }
+.cherry-controls button {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid #f7dbad; border-radius: 50%; background: transparent; font-size: 23px;
+}
+.cherry-controls button:hover { background: var(--cream); color: var(--deep); }
+.cherry-controls div { min-width: 154px; text-align: center; }
+.cherry-controls strong { display: block; font: bold 16px Georgia,serif; }
+.cherry-controls span { display: block; margin-top: 5px; font: 11px Arial,sans-serif; letter-spacing: .04em; }
+.cherry-reading { min-width: 0; padding: clamp(24px,4.4vw,76px); }
+.cherry-label-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-bottom:13px; border-bottom:2px solid var(--cherry); }
+.cherry-label-head span { font: 700 12px Arial,sans-serif; color: var(--cherry); letter-spacing:.2em; }
+.cherry-label-head button { background:none; border:0; padding:3px 0; color:var(--cherry); text-decoration:underline; text-underline-offset:4px; font-size:13px; }
+.cherry-tabs { display: flex; flex-wrap: wrap; gap:6px; margin: 20px 0 32px; }
+.cherry-tabs button { border:1px solid #c7ab88; border-radius:2px; padding:9px 13px; background:transparent; font: 700 11px Arial,sans-serif; letter-spacing:.035em; }
+.cherry-tabs button:hover, .cherry-tabs button.current { background:var(--cherry); color:var(--cream); border-color:var(--cherry); }
+.cherry-content { animation:cherry-reveal .27s ease-out both; }
+.cherry-content .cherry-kicker { font: 700 11px/1.5 Arial,sans-serif; letter-spacing:.13em; color:var(--cherry); margin:0 0 10px; }
+.cherry-content h2 { font: italic bold clamp(34px,4vw,58px)/1.02 Georgia,serif; color:var(--deep); letter-spacing:-.04em; margin:0 0 22px; }
+.cherry-content p { font-size:clamp(16px,1.35vw,19px); line-height:1.72; margin:0 0 16px; }
+.cherry-content blockquote { margin:26px 0; border-left:4px solid var(--cherry); padding:10px 0 10px 18px; color:var(--deep); font:italic bold 20px/1.4 Georgia,serif; }
+.cherry-skills { border:2px solid var(--ink); margin:28px 0; padding:0 16px; background:#fffaec; }
+.cherry-skills div { padding:13px 0; border-bottom:1px solid var(--ink); }
+.cherry-skills div:last-child { border-bottom:0; }
+.cherry-skills dt { font:700 13px Arial,sans-serif; margin-bottom:5px; }
+.cherry-skills dd { font:15px/1.6 Arial,sans-serif; margin:0; }
+.cherry-actions { display:flex; gap:10px; flex-wrap:wrap; margin:26px 0; }
+.cherry-actions a, .cherry-footer a { display:inline-flex; padding:12px 20px; border:2px solid var(--cherry); background:var(--cherry); color:var(--cream); font:700 12px Arial,sans-serif; text-transform:uppercase; letter-spacing:.06em; align-items:center; }
+.cherry-actions a:hover { background:transparent; color:var(--cherry); }
+.cherry-photo { margin:0 0 20px; }
+.cherry-photo img { display:block; width:100%; max-height:320px; object-fit:cover; object-position:center; }
+.cherry-photo figcaption { font:italic 13px Georgia,serif; margin:8px 0; }
+.cherry-build { border-top:1px solid var(--line); margin-top:30px; padding-top:14px; }
+.cherry-build summary { cursor:pointer; color:var(--deep); font-weight:bold; }
+.cherry-build p { font-size:15px; line-height:1.6; }
+.cherry-full-section + .cherry-full-section { border-top:1px solid var(--line); padding-top:30px; margin-top:30px; }
+.cherry-footer { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:34px clamp(24px,5vw,80px); background:#192a3c; color:var(--cream); }
+.cherry-footer h2 { font:italic bold 32px Georgia,serif; margin:0 0 6px; }
+.cherry-footer p { max-width:660px; margin:0; line-height:1.5; }
+.cherry-footer a { flex-shrink:0; border-color:var(--cream); }
+@keyframes cherry-reveal { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width: 850px) {
+  .cherry-showcase { grid-template-columns: 1fr; }
+  .cherry-stage { position: relative; top:auto; min-height:0; border-right:0; }
+  .cherry-bottle-stage { height:clamp(270px,43vh,420px); }
+  .cherry-nav { position:relative; }
+  .cherry-nav nav { gap:1rem; }
+  .cherry-reading { padding:28px 22px; }
+}
+@media (max-width: 450px) {
+  .cherry-nav { justify-content:center; text-align:center; }
+  .cherry-brand { display:none; }
+  .cherry-footer { flex-direction:column; align-items:flex-start; }
+  .cherry-tabs button { flex:1 1 45%; }
+}
+@media (prefers-reduced-motion: reduce) { .cherry-content { animation:none; } }
+
+/* Larger 3D bottle showcase */
+
+.cherry-stage {
+  padding: 20px;
+}
+
+.cherry-intro h1 {
+  font-size: clamp(32px, 3.5vw, 56px);
+}
+
+.cherry-product {
+  width: min(100%, 600px);
+}
+
+.cherry-bottle-stage {
+  height: clamp(320px, calc(100dvh - 250px), 650px);
+}
+
+.cherry-controls {
+  margin-top: 8px;
+}
+
+@media (max-width: 850px) {
+  .cherry-bottle-stage {
+    height: 50dvh;
+  }
+}

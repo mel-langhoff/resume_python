@@ -1,0 +1,203 @@
+/* Everything is scoped to the Art route. No global palette changes. */
+#root:has(.drem-page) { width: 100%; max-width: none; margin: 0; padding: 0; }
+.drem-page {
+  --drem-bg: #0a0a12;
+  --drem-navy: #192a3c;
+  --drem-cream: #faf1df;
+  --drem-pink: #f88bcc;
+  --drem-cyan: #96e9f7;
+  --drem-gold: #d3a65c;
+  width: 100%; height: 100dvh; min-height: 0; overflow: auto; overflow-x: hidden; scroll-padding-top: 78px;
+  color: var(--drem-cream); background: var(--drem-bg); text-align: left; color-scheme: dark;
+  font: 16px/1.6 Georgia,'Times New Roman',serif; isolation: isolate;
+}
+.drem-page *, .drem-page *::before, .drem-page *::after { box-sizing: border-box; }
+.drem-page a { color: inherit; text-decoration: none; }
+.drem-page button { font: inherit; color: inherit; cursor: pointer; }
+.drem-page button:disabled { opacity: .4; cursor: default; }
+.drem-page :is(a,button,[tabindex="0"]):focus-visible { outline: 3px solid #ffd077; outline-offset: 4px; }
+.drem-page [tabindex="-1"]:focus { outline: none; }
+.drem-page .drem-nav {
+  position: sticky; z-index: 30; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center;
+  padding: 14px clamp(18px,4vw,64px); min-height: 62px;
+  color: var(--drem-cream); background: var(--drem-navy); border-bottom: 4px solid var(--drem-gold);
+  font: 700 12px/1.45 Arial,sans-serif; letter-spacing: .09em; text-transform: uppercase;
+}
+.drem-page .drem-nav .drem-brand { font: italic bold clamp(19px,2vw,25px)/1 Georgia,serif; letter-spacing: .025em; white-space: nowrap; }
+.drem-page .drem-nav nav { display: flex; gap: clamp(14px,2vw,30px); justify-content: flex-end; }
+.drem-nav a:hover { color: #ebc783; }
+.drem-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid #522542; background: radial-gradient(ellipse at 75% 43%,#46213e 0%,#181422 38%,#08080e 73%); }
+.drem-hero-inner { max-width: 1390px; min-height: 370px; margin: auto; padding: 22px clamp(20px,5vw,64px) 36px; display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,.55fr); gap: 8px; align-items: center; }
+.drem-hero-copy { min-width: 0; }
+.drem-page .drem-hero h1 { margin: 0; max-width: none; line-height: 0; }
+.drem-hero h1 img { display: block; width: 100%; height: auto; mix-blend-mode: screen; }
+.drem-hero-text { padding: 0 clamp(8px,4vw,54px); margin-top: -3px; }
+.drem-hero-text .drem-hero-title { font: italic bold clamp(30px,3.7vw,53px)/1.12 Georgia,serif; letter-spacing: -.04em; margin: 0 0 7px; color: var(--drem-cream); }
+.drem-hero-text > p:not(.drem-hero-title) { color: #d2c5d7; font: 14px/1.6 Arial,sans-serif; margin: 0 0 18px; }
+.drem-page .drem-hero-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 16px; border: 1px solid #ee85c1; background: #561a46; color: #fff3e4; font: 700 12px/1.5 Arial,sans-serif; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 0 18px #ec3ba127; border-radius: 2px; }
+.drem-page .drem-hero-action:hover { background: #813264; }
+.drem-hero-action span { font: 700 21px/1 Arial,sans-serif; }
+.drem-hero-product { align-self: stretch; position: relative; min-height: 330px; isolation: isolate; }
+.drem-product-halo {
+  position: absolute; width: min(86%,300px); aspect-ratio: 1; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: radial-gradient(circle, #ce4f9959 0%,#6326573d 65%,#1b102563 70%);
+  border: 2px solid #d850a5a6; box-shadow: 0 0 24px #e547a83f, inset 0 0 32px #a32c813c,0 0 0 13px #72325830;
+}
+.drem-hero-product img { position: absolute; top: 49%; left: 50%; transform: translate(-50%,-50%) rotate(9deg); height: min(112%,450px); width: auto; max-width: none; object-fit: contain; filter: drop-shadow(9px 14px 14px #030308b0); z-index: 2; user-select: none; }
+.drem-product-floor { position: absolute; bottom: 6%; left: 17%; width: 66%; height: 6%; background: radial-gradient(ellipse,#d752b54f,transparent 75%); border-radius: 50%; }
+.drem-gallery { --collection-accent: #f19bd7; --collection-line: #4f3b59; padding: clamp(32px,4vw,60px) 0 clamp(42px,6vw,82px); background: radial-gradient(ellipse at 50% 18%,#241722 0%,#14121c 52%,#0c0c13 94%); }
+.drem-gallery-pyrography { --collection-accent: #ffd38e; --collection-line: #725239; background: radial-gradient(ellipse at 50% 20%,#36251b,#181316 65%,#0c0c13); }
+.drem-gallery-unconventional { --collection-accent: #a8d4ff; --collection-line: #3c526f; background: radial-gradient(ellipse at 50% 20%,#202c45,#141720 65%,#0c0c13); }
+.drem-gallery-inner { max-width: 1380px; margin: auto; padding: 0 clamp(20px,5vw,64px); }
+.drem-collections { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-bottom: clamp(26px,3.5vw,44px); }
+.drem-page .drem-collections button {
+  padding: 15px 15px 16px; min-width: 0; text-align: left; color: #e8dbe8; background: #1a1722; border: 1px solid #514154;
+  border-radius: 3px; font: 700 15px/1.3 Georgia,serif; border-top: 3px solid #725378;
+}
+.drem-page .drem-collections button:nth-child(1) { border-top-color: #de72ba; }
+.drem-page .drem-collections button:nth-child(2) { border-top-color: #bd884c; }
+.drem-page .drem-collections button:nth-child(3) { border-top-color: #779acb; }
+.drem-page .drem-collections button[aria-pressed=true] { background: #352337; border-color: var(--collection-accent); color: var(--drem-cream); box-shadow: 0 0 13px #d78bce1c; }
+.drem-gallery-pyrography .drem-collections button[aria-pressed=true] { background: #3b2c20; }
+.drem-gallery-unconventional .drem-collections button[aria-pressed=true] { background: #24344b; }
+.drem-collections button:hover:not([aria-pressed=true]) { background: #30273b; }
+.drem-collections button small { color: #c6b5c6; font: 11px/1.4 Arial,sans-serif; margin-top: 5px; display: block; }
+.drem-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--collection-line); padding-bottom: 20px; margin-bottom: 23px; }
+.drem-artist { font: 700 11px/1.4 Arial,sans-serif; color: var(--collection-accent); letter-spacing: .15em; margin: 0 0 11px; }
+.drem-page .drem-heading h2 { margin: 0; color: var(--drem-cream); font: italic bold clamp(34px,4.8vw,62px)/1.02 Georgia,serif; letter-spacing: -.042em; }
+.drem-heading .drem-subtitle { margin: 9px 0 0; color: #cdbdce; font: 700 12px/1.5 Arial,sans-serif; text-transform: uppercase; letter-spacing: .115em; }
+.drem-collection-count { flex-shrink: 0; font: 12px/1.4 Arial,sans-serif; color: #cdbdce; padding-bottom: 2px; }
+.drem-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,2.2vw,28px); align-items: start; }
+.drem-card { --frame-accent: #b38ba6; background: #18141e; border: 1px solid #52404c; padding: 10px; min-width: 0; }
+.drem-tone-ruby { --frame-accent: #d17882; }
+.drem-tone-burgundy { --frame-accent: #d09bbd; }
+.drem-tone-cobalt { --frame-accent: #7fb6ed; }
+.drem-page .drem-card-button { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.drem-frame { position: relative; background: #090910; display: grid; place-items: center; min-width: 0; height: clamp(232px,25vw,370px); padding: 8px; overflow: hidden; border: 1px solid #56404f; box-shadow: inset 0 0 28px #0006; }
+.drem-frame img { display: block; object-fit: contain; width: 100%; height: 100%; min-width: 0; min-height: 0; transition: transform .22s ease; }
+.drem-card-button:hover .drem-frame { border-color: var(--frame-accent); }
+.drem-card-button:hover .drem-frame img { transform: scale(1.025); }
+.drem-view-label { position: absolute; right: 9px; bottom: 9px; color: #fff6e9; background: #17141ee8; padding: 6px 9px; border: 1px solid #ffffff36; font: 700 10px/1.4 Arial,sans-serif; display: flex; align-items: center; gap: 9px; border-radius: 2px; }
+.drem-view-label span { font-size: 14px; line-height: 1; }
+.drem-caption { display: flex; gap: 12px; align-items: flex-start; padding: 17px 5px 7px; }
+.drem-slot { color: var(--frame-accent); border: 1px solid var(--frame-accent); padding: 5px 6px; font: 700 11px/1 Arial,sans-serif; min-width: 30px; text-align: center; margin-top: 3px; border-radius: 2px; }
+.drem-caption h3 { font: bold 23px/1.15 Georgia,serif; color: var(--drem-cream); margin: 0 0 5px; }
+.drem-caption p { font: 12px/1.5 Arial,sans-serif; color: #c9b9c9; margin: 0; }
+.drem-coming-soon { display: grid; justify-items: center; align-content: center; min-height: 265px; border: 1px solid var(--collection-line); background: #100e18a1; padding: 30px 16px; text-align: center; }
+.drem-coming-soon h3 { font: italic bold 38px/1.2 Georgia,serif; color: var(--collection-accent); margin: 0 0 10px; }
+.drem-coming-soon p { color: #d7c7d2; margin: 0 0 18px; }
+.drem-page .drem-coming-soon button { background: transparent; border: 1px solid var(--collection-accent); padding: 10px 14px; color: var(--drem-cream); font: 700 12px/1.4 Arial,sans-serif; }
+.drem-page .drem-coming-soon button:hover { background: #302638; }
+/* Featured Understudy project — above the art gallery. */
+.drem-understudy {
+  position: relative;
+  color: #f7ead4;
+  background: radial-gradient(ellipse at 12% 0%, #423222 0%, #261d1b 43%, #17141a 100%);
+  border-block: 1px solid #b08a52;
+  padding: clamp(26px, 4.5vw, 60px) clamp(20px, 5vw, 64px);
+}
+.drem-understudy-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 80px);
+  border: 1px solid #aa87576b;
+  padding: clamp(20px, 4vw, 50px);
+}
+.drem-understudy-brand { min-width: 0; }
+.drem-understudy-kicker { margin: 0 0 14px; color: #e5be7e; font: 700 11px/1.4 Arial,sans-serif; text-transform: uppercase; letter-spacing: .18em; }
+.drem-page .drem-understudy h2 {
+  margin: 0;
+  color: #f8e6c5;
+  font: italic bold clamp(39px, 6.4vw, 94px)/.95 Georgia,serif;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 15px #140b07a0;
+}
+.drem-understudy-tagline { margin: 10px 0 0; color: #e2b978; font: italic clamp(21px,3vw,37px)/1.1 Georgia,serif; }
+.drem-understudy-story { border-left: 1px solid #aa87576b; padding-left: clamp(22px,4vw,54px); min-width: 0; }
+.drem-understudy-description { margin: 0 0 22px; color: #eadbc5; font: clamp(16px,1.65vw,21px)/1.5 Georgia,serif; }
+.drem-page .drem-understudy a { display: inline-flex; gap: 28px; justify-content: space-between; align-items: center; color: #1c1513; background: #e3bc7d; padding: 14px 20px; border: 1px solid #f2d29c; font: 700 13px/1.4 Arial,sans-serif; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.drem-page .drem-understudy a:hover { background: #f5d6a2; transform: translateY(-2px); }
+.drem-understudy-arrow { position: relative; width: 12px; height: 12px; flex: 0 0 12px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+.drem-understudy-arrow::after { content: ""; position: absolute; width: 14px; height: 2px; background: currentColor; left: -2px; top: 4px; transform: rotate(-45deg); }
+.drem-footer { color: var(--drem-cream); background: var(--drem-navy); border-top: 4px solid var(--drem-gold); padding: 25px clamp(20px,5vw,68px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+.drem-footer p, .drem-page .drem-footer a { margin: 0; font: 700 11px/1.5 Arial,sans-serif; text-transform: uppercase; letter-spacing: .065em; }
+.drem-footer p { color: #cdbfae; }
+.drem-footer a:hover { color: #e8b976; }
+
+/* Native dialog supplies focus trapping and the modal's inert background. */
+.drem-page .drem-viewer {
+  position: fixed; inset: 0; width: min(1050px,calc(100vw - 30px)); max-width: none; max-height: calc(100dvh - 24px);
+  margin: auto; padding: 0; border: 1px solid #75586b; border-radius: 5px; overflow: auto;
+  background: #17131e; color: var(--drem-cream); box-shadow: 0 20px 80px #000c; text-align: left;
+}
+.drem-viewer::backdrop { background: #05040bf0; }
+.drem-viewer-inner { display: flex; flex-direction: column; min-width: 0; }
+.drem-viewer-header { display: flex; gap: 18px; justify-content: space-between; align-items: flex-start; padding: 15px clamp(14px,2.5vw,28px); border-bottom: 1px solid #594354; }
+.drem-viewer-header .drem-viewer-count { font: 700 11px/1.4 Arial,sans-serif; color: var(--drem-pink); margin: 0 0 4px; }
+.drem-page .drem-viewer-header h2 { font: italic bold clamp(25px,3vw,35px)/1.1 Georgia,serif; margin: 0 0 5px; color: var(--drem-cream); }
+.drem-viewer-header p { margin: 0; color: #d5c4d5; font: 12px/1.5 Arial,sans-serif; }
+.drem-page .drem-close, .drem-page .drem-viewer-controls button { display: grid; place-items: center; border: 1px solid #785d78; border-radius: 3px; background: #251e2b; color: #fff1e1; width: 38px; height: 38px; padding: 0; flex: 0 0 auto; font: 21px/1 Arial,sans-serif; }
+.drem-page .drem-close { font-size: 29px; width: 42px; height: 42px; }
+.drem-page .drem-viewer-controls button:hover:not(:disabled), .drem-page .drem-close:hover { background: #623754; border-color: #e9a3ce; }
+.drem-view-viewport { position: relative; height: min(65dvh,680px); background: #08080e; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; cursor: zoom-in; }
+.drem-view-viewport.drem-view-zoomed { cursor: grab; }
+.drem-view-zoomed:active { cursor: grabbing; }
+.drem-view-canvas { min-width: 100%; min-height: 100%; display: grid; place-items: center; }
+.drem-view-canvas img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; min-width: 0; min-height: 0; }
+.drem-view-loading { position: sticky; left: 12px; bottom: 12px; display: inline-block; color: #fff1df; background: #292133; padding: 8px 10px; font: 12px/1.4 Arial,sans-serif; }
+.drem-viewer-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 13px clamp(12px,2vw,25px); border-top: 1px solid #594354; }
+.drem-view-navigation, .drem-zoom-controls { display: flex; gap: 5px; align-items: center; }
+.drem-page .drem-zoom-controls .drem-zoom-level { width: 50px; font: 700 14px/1 Arial,sans-serif; }
+.drem-view-instruction { margin: 0; font: 12px/1.4 Arial,sans-serif; color: #c9b7cf; }
+
+/* Preserve the breathing room of the gallery on small screens. */
+@media (max-width: 920px) {
+  .drem-hero-inner { grid-template-columns: minmax(0,1.4fr) minmax(0,.6fr); }
+  .drem-hero-product { min-height: 260px; }
+  .drem-hero-text { margin-top: 0; }
+  .drem-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .drem-frame { height: clamp(240px,37vw,340px); }
+}
+@media (max-width: 680px) {
+  .drem-page { scroll-padding-top: 90px; }
+  .drem-page .drem-nav { grid-template-columns: 1fr auto; gap: 11px; padding: 12px 18px; }
+  .drem-page .drem-nav nav { grid-column: 1/-1; justify-content: flex-start; gap: 22px; }
+  .drem-hero-inner { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 15px 16px 12px; gap: 8px; }
+  .drem-hero-text { padding: 0 6px; }
+  .drem-hero-text .drem-hero-title { font-size: clamp(28px,7vw,43px); }
+  .drem-hero-product { min-height: 185px; }
+  .drem-product-halo { width: 162px; }
+  .drem-hero-product img { height: 115%; max-height: 220px; }
+  .drem-collections { display: grid; grid-template-columns: 1fr; gap: 5px; margin-bottom: 26px; }
+  .drem-page .drem-collections button { padding: 10px 12px; }
+  .drem-heading { align-items: start; }
+  .drem-page .drem-heading h2 { font-size: clamp(31px,8vw,46px); }
+  .drem-collection-count { padding-top: 4px; }
+  .drem-grid { grid-template-columns: 1fr; gap: 16px; }
+  .drem-frame { height: clamp(235px,82vw,440px); }
+  .drem-card { padding: 8px; }
+  .drem-understudy-inner { grid-template-columns: 1fr; gap: 20px; }
+  .drem-understudy-story { border-left: 0; border-top: 1px solid #aa87576b; padding: 20px 0 0; }
+  .drem-understudy h2 { overflow-wrap: normal; }
+  .drem-page .drem-understudy a { width: 100%; }
+  .drem-viewer-header { padding: 14px; }
+  .drem-view-viewport { height: min(59dvh,540px); }
+  .drem-viewer-controls { gap: 9px; }
+  .drem-view-instruction { flex-basis: 100%; }
+  .drem-footer { justify-content: flex-start; column-gap: 24px; }
+  .drem-footer p { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 365px) {
+  .drem-page .drem-nav { font-size: 10px; }
+  .drem-page .drem-nav .drem-brand { font-size: 17px; }
+  .drem-page .drem-viewer-controls button { width: 33px; height: 33px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drem-page *, .drem-page *::before, .drem-page *::after { animation-duration: .01ms!important; transition-duration: .01ms!important; scroll-behavior: auto!important; }
+}
+
+.drem-original-photo { display: inline-block; margin-top: 6px; color: #e5cedf; font: 12px/1.4 Arial,sans-serif; text-decoration: underline; }
