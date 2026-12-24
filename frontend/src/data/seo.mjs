@@ -10,6 +10,11 @@ export const pageSEO = Object.freeze({
     title: 'Mel Langhoff | Technical Project Manager, Developer & Artist',
     description: 'Explore the professional portfolio of Melissa (Mel) Langhoff, a bilingual technical project manager, software developer, linguist, and Colorado-based artist.',
   },
+  '/recruiter': {
+    label: 'Recruiter mode',
+    title: 'Recruiter Mode | Melissa Langhoff — Technical Project Manager & Developer',
+    description: 'Direct access to Melissa Langhoff’s résumé, software projects, professional profiles, and contact information. No vending-machine animation.',
+  },
   '/about': {
     label: 'About',
     title: 'About Mel Langhoff | Developer, Technical PM & Artist',

@@ -12,6 +12,7 @@ import {
 } from 'react-router-dom'
 
 import VendingMachine from './components/VendingMachine'
+import RecruiterMode, { RecruiterHome } from './pages/RecruiterMode'
 import PageSEO from './components/PageSEO'
 import { pageSEO, normalizePath } from './data/seo.mjs'
 import './App.css'
@@ -46,7 +47,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<VendingMachine />} />
+        <Route path="/" element={<RecruiterHome><VendingMachine /></RecruiterHome>} />
+        <Route path="/recruiter" element={<RecruiterMode />} />
         <Route path="/about" element={<About />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/projects" element={<Projects />} />

@@ -73,7 +73,7 @@ export default function portfolioSEO() {
         '\n</urlset>\n'
       writeFileSync(resolve(outDir, 'sitemap.xml'), sitemap)
       writeFileSync(resolve(outDir, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + siteOrigin + '/sitemap.xml\n')
-      console.log('Portfolio SEO: 6 route HTML files, 404.html, sitemap.xml and robots.txt generated.')
+      console.log('Portfolio SEO: ' + Object.keys(pageSEO).length + ' route HTML files, 404.html, sitemap.xml and robots.txt generated.')
     },
   }
 }
