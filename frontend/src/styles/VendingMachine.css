@@ -1,0 +1,509 @@
+/* Desktop: retain the existing photograph and bottle coordinates. */
+.vending-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vending-machine {
+  position: relative;
+  flex-shrink: 0;
+  width: max(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+.machine-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.soda-bottle {
+  position: absolute;
+  height: 38%;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  transform: translate(-50%, -100%);
+  transform-origin: bottom center;
+  cursor: pointer;
+  z-index: 1;
+  transition: transform 300ms ease, filter 300ms ease;
+}
+
+.soda-bottle img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+}
+
+.soda-bottle:hover,
+.soda-bottle:focus-visible {
+  transform: translate(-50%, -100%) scale(1.05);
+  filter: brightness(1.2) drop-shadow(0 0 12px #ffffff80);
+  z-index: 100;
+}
+
+.soda-bottle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.bottle-label { display: none; }
+
+/* Fixed-in-machine mask: only the shelf's visible area or door opening
+   can show the animated bottle. The photo itself never moves or fades. */
+.dispense-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+.dispense-layer-mobile {
+  position: fixed;
+  inset: 0;
+}
+.vending-viewport.vending-mobile.vending-active {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.dispensing-bottle {
+  position: absolute;
+  height: 38%;
+  width: auto;
+  translate: -50% -50%;
+  transform-origin: center;
+  z-index: 1000;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.dispenser-compartment {
+  position: absolute;
+  left: 40.3%;
+  top: 85%;
+  width: 19.4%;
+  height: 11%;
+  background: linear-gradient(#050505, #151515, #333);
+  perspective: 500px;
+  border-radius: 3px;
+  overflow: hidden;
+  z-index: 10;
+  box-shadow: inset 0 5px 15px #000;
+}
+
+.dispenser-flap {
+  position: absolute;
+  inset: 0;
+  background-size: 515.464% 909.091%;
+  background-position: 50% 95.506%;
+  background-repeat: no-repeat;
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
+
+/* Screen impact. */
+.vending-active {
+  animation: screen-impact 450ms ease-out 2.2s both;
+}
+
+@keyframes screen-impact {
+  0% { transform: translate(0,0) scale(1); filter: brightness(1); }
+  10% { transform: translate(-14px,9px) rotate(-1deg) scale(1.04); filter: brightness(1.6); }
+  20% { transform: translate(13px,-8px) rotate(1deg) scale(1.04); filter: brightness(1); }
+  35% { transform: translate(-10px,-5px) rotate(-.6deg) scale(1.03); }
+  50% { transform: translate(8px,5px) rotate(.4deg) scale(1.02); }
+  70% { transform: translate(-4px,2px) scale(1.01); }
+  85% { transform: translate(2px,-2px) scale(1); }
+  100% { transform: translate(0,0) scale(1); filter: brightness(1); }
+}
+
+/* Portrait / narrow screen: a purpose-built cabinet, not a clipped picture. */
+.vending-viewport.vending-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(ellipse at 50% 16%, #46505a 0%, #1b2831 50%, #101317 100%);
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  isolation: isolate;
+  text-align: center;
+}
+.vending-mobile.vending-active { animation: none; }
+
+.mobile-cabinet-wrap {
+  width: 100%;
+  flex-shrink: 0;
+  margin-block: auto;
+}
+
+.mobile-cabinet {
+  position: relative;
+  max-width: 570px;
+  margin: 0 auto;
+  min-width: 0;
+  padding: 10px;
+  border: 3px solid #8b969c;
+  border-radius: 22px;
+  background: linear-gradient(112deg, #172b46 0%, #2c5275 34%, #153252 70%, #0b192a 100%);
+  box-shadow: inset 0 0 0 2px #e2e3dc, inset 0 0 16px #0008, 8px 15px 28px #000b;
+  color: #fff4d5;
+}
+
+.mobile-cabinet-header {
+  padding: 13px 5px 11px;
+  margin-bottom: 10px;
+  border: 1px solid #c8b894;
+  border-radius: 8px;
+  background: linear-gradient(#fbefd1, #e4d7b6);
+  color: #173353;
+  box-shadow: inset 0 0 0 3px #f8f0dc, 0 3px 8px #0008;
+}
+
+.mobile-cabinet-name {
+  font: italic 800 clamp(27px, 8.5vw, 46px)/1 Georgia, serif;
+  letter-spacing: -.045em;
+  text-shadow: 0 1px #fff;
+}
+
+.mobile-cabinet-header p {
+  font: 700 11px/1.3 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  margin: 7px 0 0;
+}
+
+.mobile-vending-glass {
+  padding: 10px 5px;
+  background:
+    linear-gradient(125deg, #edf6ff12, transparent 26%, #fff2 27%, transparent 29%, transparent 70%, #fff1),
+    linear-gradient(#435362, #111b29 45%, #3e4d5a 46%, #101b28 100%);
+  border: 3px solid #a1aab1;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px #101719, inset 0 1px 10px #d6ecff5e, 0 3px 8px #0008;
+}
+
+.mobile-vending-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 3px;
+}
+
+.mobile-soda-button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: end;
+  min-width: 0;
+  height: auto;
+  padding: 5px 2px 3px;
+  border: 1px solid #bac6cc29;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f7f7ff0a, transparent 65%, #040c1880);
+  color: #fff8e8;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 -3px 0 #9ea9b14d, 0 3px 5px #0005;
+}
+.mobile-soda-button:not(:disabled):active { background-color: #50779b88; }
+.mobile-soda-button:focus-visible { outline: 2px solid #fff2a8; outline-offset: 2px; z-index: 1; }
+.mobile-soda-button:disabled { cursor: default; }
+
+.mobile-soda-image {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: clamp(94px, min(37vw, 22dvh), 185px);
+  padding: 2px 1px 1px;
+  margin-bottom: 5px;
+  min-width: 0;
+  border-bottom: 2px solid #c6d0d5aa;
+  background: radial-gradient(ellipse at center 62%, #c7e4ff12, transparent 75%);
+}
+.mobile-soda-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  min-width: 0;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(2px 3px 4px #000a);
+  user-select: none;
+}
+.mobile-soda-selected .mobile-soda-image img { visibility: hidden; }
+
+.mobile-soda-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #172b45;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 1px;
+  background: linear-gradient(#fff6dc,#e5d8b5);
+  border: 1px solid #a9aab0;
+  border-radius: 2px;
+  font: 700 clamp(11px, 2.8vw, 14px)/1.05 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+
+.mobile-dispenser {
+  position: relative;
+  width: 66%;
+  max-width: 282px;
+  height: clamp(50px, 13vw, 65px);
+  margin: 12px auto 6px;
+  padding: 0;
+  overflow: hidden;
+  perspective: 380px;
+  border: 3px solid #b8c2cb;
+  border-radius: 6px;
+  background: #040506;
+  box-shadow: inset 0 5px 8px #000, 0 4px 8px #0005;
+}
+.mobile-dispenser-inner {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0b0b0b,#171717 65%,#393939);
+}
+.mobile-dispenser-flap {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  transform-origin: top center;
+  backface-visibility: hidden;
+  background: linear-gradient(#8a9299, #3c454d 48%,#6b7379 50%,#242c33);
+  border: 1px solid #c8cbd0;
+  color: #f7eee0;
+  text-shadow: 0 1px #000;
+  font: 700 13px/1 Arial,sans-serif;
+  letter-spacing: .22em;
+}
+.vending-mobile.vending-active .mobile-cabinet {
+  animation: screen-impact 450ms ease-out 2.2s both;
+}
+
+.mobile-dispensing-bottle {
+  position: absolute;
+  translate: -50% -50%;
+  transform-origin: center;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 1000;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Explicit link fallback for browsers that block delayed new tabs. */
+.vending-external-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: #071522ce;
+  padding: 20px;
+}
+.vending-external-card {
+  width: min(100%, 360px);
+  padding: 24px;
+  border: 2px solid #bdab82;
+  border-radius: 7px;
+  color: #173353;
+  background: #fff4d5;
+  text-align: center;
+  box-shadow: 0 10px 30px #000a;
+}
+.vending-external-card h2 { font: italic bold 32px/1.1 Georgia, serif; margin: 0 0 10px; }
+.vending-external-card p { font: 15px/1.4 Arial,sans-serif; margin: 0 0 16px; }
+.vending-external-card a,
+.vending-external-card button {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #193653;
+  font: 700 15px/1.3 Arial, sans-serif;
+  cursor: pointer;
+}
+.vending-external-card a { color: #fff4d5; background: #173353; }
+.vending-external-card button { color: #173353; background: transparent; }
+
+@media (min-width: 410px) and (max-width: 850px) {
+  .vending-viewport.vending-mobile { padding: 16px; }
+  .mobile-cabinet { padding: 16px; }
+  .mobile-vending-glass { padding: 12px 8px; }
+  .mobile-vending-shelf { gap: 11px 7px; }
+  .mobile-soda-button { padding: 6px 4px 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soda-bottle { transition: none; }
+  .vending-active,
+  .vending-mobile.vending-active .mobile-cabinet { animation: none; }
+}
+
+/* Vending machine loading screen: vintage crown bottle cap. */
+.vending-loading-screen {
+  background: radial-gradient(ellipse at 50% 40%, #324d68, #162c46 48%, #080f19 100%);
+  color: #fff2d6;
+}
+
+.vending-loader {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  padding: 24px;
+  text-align: center;
+}
+
+.vending-loader p {
+  margin: 0;
+  font: 700 12px/1.5 Arial, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.vending-cap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -4deg,
+    #c0c8ca 0deg, #f9f4e8 4deg,
+    #667680 9deg, #e0e5e4 14deg,
+    #89969c 18deg
+  );
+  filter: drop-shadow(0 6px 10px #0008);
+  clip-path: polygon(96.0% 50.0%, 99.5% 53.7%, 98.6% 60.1%, 94.2% 62.8%, 93.7% 64.2%, 95.9% 68.8%, 93.1% 74.6%, 88.0% 75.9%, 87.2% 77.0%, 87.8% 82.1%, 83.4% 86.7%, 78.2% 86.3%, 77.0% 87.2%, 76.0% 92.2%, 70.4% 95.2%, 65.6% 93.3%, 64.2% 93.7%, 61.7% 98.2%, 55.4% 99.3%, 51.4% 96.0%, 50.0% 96.0%, 46.3% 99.5%, 39.9% 98.6%, 37.2% 94.2%, 35.8% 93.7%, 31.2% 95.9%, 25.4% 93.1%, 24.1% 88.0%, 23.0% 87.2%, 17.9% 87.8%, 13.3% 83.4%, 13.7% 78.2%, 12.8% 77.0%, 7.8% 76.0%, 4.8% 70.4%, 6.7% 65.6%, 6.3% 64.2%, 1.8% 61.7%, 0.7% 55.4%, 4.0% 51.4%, 4.0% 50.0%, 0.5% 46.3%, 1.4% 39.9%, 5.8% 37.2%, 6.3% 35.8%, 4.1% 31.2%, 6.9% 25.4%, 12.0% 24.1%, 12.8% 23.0%, 12.2% 17.9%, 16.6% 13.3%, 21.8% 13.7%, 23.0% 12.8%, 24.0% 7.8%, 29.6% 4.8%, 34.4% 6.7%, 35.8% 6.3%, 38.3% 1.8%, 44.6% 0.7%, 48.6% 4.0%, 50.0% 4.0%, 53.7% 0.5%, 60.1% 1.4%, 62.8% 5.8%, 64.2% 6.3%, 68.8% 4.1%, 74.6% 6.9%, 75.9% 12.0%, 77.0% 12.8%, 82.1% 12.2%, 86.7% 16.6%, 86.3% 21.8%, 87.2% 23.0%, 92.2% 24.0%, 95.2% 29.6%, 93.3% 34.4%, 93.7% 35.8%, 98.2% 38.3%, 99.3% 44.6%, 96.0% 48.6%);
+  animation: cap-spin 1.65s linear infinite;
+}
+
+.vending-cap::before {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 2px solid #e5bb72;
+  background: radial-gradient(circle at 36% 28%, #a82e3e, #8e1b30 54%, #580f22);
+  box-shadow: 0 0 0 2px #51454c, inset 0 0 0 5px #f1c68c, inset 0 0 11px #250911;
+}
+
+.vending-cap span {
+  position: relative;
+  z-index: 1;
+  color: #fff0cd;
+  font: italic 800 42px/1 Georgia, serif;
+  letter-spacing: -.1em;
+  padding-right: 4px;
+  text-shadow: 0 2px #490f1b;
+}
+
+@keyframes cap-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Practical, persistent sound switch. */
+.desktop-sound-control {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 1100;
+}
+
+.vending-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #c9bd9f;
+  border-radius: 5px;
+  padding: 10px 14px;
+  min-height: 44px;
+  background: linear-gradient(#fff5dc, #e5d7b8);
+  color: #173353;
+  font: 700 12px/1.2 Arial, sans-serif;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  box-shadow: inset 0 0 0 1px #fff9ed, 0 2px 5px #0005;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.vending-sound-toggle:hover:not(:disabled) { background: #fff8e7; }
+.vending-sound-toggle:focus-visible {
+  outline: 3px solid #e4b552;
+  outline-offset: 2px;
+}
+.vending-sound-toggle:disabled { cursor: default; opacity: .6; }
+
+.vending-sound-light {
+  height: 9px;
+  width: 9px;
+  flex-shrink: 0;
+  background: #7b858c;
+  border-radius: 50%;
+  border: 1px solid #4b555e;
+}
+.vending-sound-toggle[aria-pressed="true"] .vending-sound-light {
+  background: #218e56;
+  border-color: #17643b;
+  box-shadow: 0 0 5px #3dad7770;
+}
+
+.mobile-cabinet-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 5px;
+  padding-inline: 4px;
+}
+.mobile-cabinet-controls p {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: .09em;
+}
+.mobile-cabinet-controls .vending-sound-toggle {
+  min-height: 44px;
+  padding-inline: 8px;
+  color: #fff6dc;
+  border-color: #102b48;
+  background: linear-gradient(#2b4c6a, #173353);
+  box-shadow: inset 0 0 0 1px #ffffff20;
+}
+.mobile-cabinet-controls .vending-sound-toggle:hover { background: #294c6f; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vending-cap { animation: none; }
+}

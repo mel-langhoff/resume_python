@@ -1,0 +1,185 @@
+/* All selectors are scoped to the contact route. */
+#root:has(.payphone-page) {
+  width: 100%; max-width: none; height: 100%; padding: 0; margin: 0;
+}
+.payphone-page {
+  --phone-cream: #f8e8c5;
+  --phone-gold: #c89a50;
+  --phone-ink: #142d17;
+  --phone-dark: #0c2c1c;
+  --phone-photo: url('../assets/contact/phone-station.webp');
+  width: 100%; height: 100dvh; overflow-y: auto; overflow-x: hidden;
+  background: #142d20; color: var(--phone-cream); color-scheme: light;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.5;
+  text-align: left; isolation: isolate;
+}
+.payphone-page *, .payphone-page *::before, .payphone-page *::after { box-sizing: border-box; }
+.payphone-page a { color: inherit; text-decoration: none; }
+.payphone-page button { cursor: pointer; font-family: inherit; }
+.payphone-page button:disabled { cursor: not-allowed; }
+.payphone-page :is(a,button,input,select,textarea):focus-visible {
+  outline: 3px solid #bd7720; outline-offset: 3px;
+}
+.payphone-page .phone-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.payphone-page .phone-nav {
+  position: sticky; top: 0; z-index: 20; display: grid;
+  grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
+  padding: 14px clamp(20px,3.5vw,64px); min-height: 62px;
+  background: #142637; border-bottom: 3px solid #c89a50;
+  color: #fbefcf; font-size: 14px; line-height: 1.3; font-weight: 700;
+}
+.phone-nav .phone-brand { font-size: clamp(18px,2vw,28px); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
+.phone-nav nav { display: flex; justify-content: flex-end; align-items: center; gap: clamp(12px,2vw,28px); }
+.phone-nav nav a { font: 700 12px/1.3 Arial,sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+.phone-nav a:hover, .phone-footer a:hover, .phone-footer button:hover { color: #f7d989; }
+.phone-station {
+  position: relative; display: grid; grid-template-columns: 45% 55%;
+  align-items: center; min-height: max(calc(100dvh - 62px), 53.5vw, 650px);
+  padding: clamp(24px,3vw,56px) clamp(24px,5vw,96px) clamp(30px,3vw,56px) 0;
+  background-image: var(--phone-photo); background-position: center; background-size: cover;
+  background-color: #153425;
+}
+.phone-scene { min-width: 0; height: 100%; }
+.phone-plaque {
+  position: relative; width: 100%; max-width: 880px; margin: 0 auto; min-width: 0;
+  color: var(--phone-ink); padding: clamp(14px,2vw,31px);
+  border: 3px solid #ac783b; border-radius: 44px 44px 26px 26px;
+  background: linear-gradient(145deg,#133821 0%,#23472d 44%,#0c2817 100%);
+  box-shadow: 0 0 0 1px #513113, 0 0 0 4px #ca9e57, 0 0 0 5px #7a4c20,
+    inset 0 0 0 2px #f2ce83, inset 0 0 0 4px #754f28, inset 0 0 20px #0008,
+    7px 15px 28px #0009;
+}
+.phone-plaque .phone-screw {
+  position: absolute; z-index: 2; width: 16px; height: 16px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff0b7 0%,#e4b067 18%,#94602b 48%,#543012 70%,#e0ab61 83%);
+  border: 1px solid #a47b3d; box-shadow: 1px 2px 3px #000a;
+}
+.phone-screw::after { content: ''; display: block; width: 9px; height: 2px; margin: 6px auto; background: #624323; transform: rotate(40deg); box-shadow: 0 1px #eac17d; }
+.screw-tl { top: 13px; left: 13px; }
+.screw-tr { top: 13px; right: 13px; }
+.screw-bl { bottom: 13px; left: 13px; }
+.screw-br { bottom: 13px; right: 13px; }
+.phone-paper {
+  position: relative; padding: clamp(22px,2.7vw,42px) clamp(23px,3vw,46px) clamp(20px,2vw,32px);
+  border: 2px solid #ac884e; border-radius: 28px 28px 13px 13px;
+  outline: 1px solid #f1d49c; outline-offset: 3px;
+  background: radial-gradient(ellipse at 49% 44%, #fff2d8 0%, #f6e7c8 61%, #e9d0a2 100%);
+  box-shadow: inset 0 0 0 3px #f2dba9, inset 0 0 0 5px #426047, inset 0 0 38px #ad7d3c50;
+}
+.phone-heading { text-align: center; margin-bottom: clamp(18px,1.7vw,30px); }
+.payphone-page .phone-heading h1 {
+  margin: 0; font: italic 700 clamp(33px,4.4vw,76px)/.99 Georgia,serif;
+  letter-spacing: -.055em; text-wrap: balance; color: #123719;
+  text-shadow: 0 1px #fff0cf;
+}
+.phone-heading p { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 11px 0 0; font: italic 600 clamp(17px,2.1vw,31px)/1.2 Georgia,serif; color: #173d1d; }
+.phone-heading p::before, .phone-heading p::after { content: ''; display: block; flex: 1; max-width: 96px; height: 1px; background: #486047; }
+.phone-paper form { margin: 0; }
+.phone-paper fieldset { border: none; padding: 0; margin: 0; min-width: 0; }
+.phone-fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.phone-paper label { display: block; min-width: 0; margin: 0 0 clamp(12px,1.15vw,18px); font: 700 clamp(16px,1.35vw,20px)/1.22 Georgia,serif; color: #142d17; }
+.payphone-page .phone-paper :is(input,select,textarea) {
+  display: block; width: 100%; min-width: 0; border: 1px solid #4d5f42; border-radius: 5px;
+  padding: 9px 11px; margin: 6px 0 0; min-height: 42px;
+  font: 400 16px/1.35 Arial, sans-serif; color: #142d17;
+  background: #fff7e3b3; box-shadow: inset 0 1px 3px #73582c22;
+}
+.payphone-page .phone-paper select { background-color: #f9efd4; }
+.payphone-page .phone-paper textarea { min-height: clamp(110px,10vw,164px); resize: vertical; }
+.phone-paper :is(input,select,textarea):disabled { opacity: .75; }
+.phone-form-submit { text-align: center; padding-top: 4px; }
+.payphone-page .phone-form-submit button {
+  width: min(100%, 350px); padding: 12px 16px; color: #fff0d0; background: linear-gradient(#21482a,#12331b);
+  border: 1px solid #1c351d; border-radius: 8px;
+  font: 700 clamp(19px,1.8vw,27px)/1.2 Georgia,serif;
+  box-shadow: inset 0 1px #527b4b, 0 3px 0 #0d271b;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.payphone-page .phone-form-submit button:not(:disabled):hover { background: #2d5730; transform: translateY(-1px); box-shadow: inset 0 1px #527b4b, 0 4px 0 #0d271b; }
+.payphone-page .phone-form-submit button:not(:disabled):active { transform: translateY(2px); box-shadow: inset 0 1px #527b4b, 0 1px 0 #0d271b; }
+.payphone-page .phone-form-submit button:disabled { opacity: .72; }
+.phone-offline { font: 13px/1.4 Arial,sans-serif; color: #5b4430; margin: 0 0 12px; }
+.phone-notice:empty { display: none; }
+.phone-notice { padding: 11px 14px; margin: 14px 0 0; border-radius: 4px; font: 14px/1.45 Arial,sans-serif; }
+.phone-notice-success { background: #dbeac9; color: #214429; border: 1px solid #658650; }
+.phone-notice-error { background: #f7dfc9; color: #7b311a; border: 1px solid #bd775d; }
+.phone-email {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin: 18px 0 0; font: italic 700 clamp(16px,1.6vw,24px)/1.3 Georgia,serif; color: #14381e;
+}
+.phone-email::before,.phone-email::after { content: ''; flex: 1; max-width: 90px; height: 1px; background: #5e795d; }
+.phone-email a { overflow-wrap: anywhere; text-align: center; }
+.phone-email a:hover { text-decoration: underline; }
+.phone-details {
+  display: grid; grid-template-columns: 1.55fr .75fr; gap: clamp(28px,6vw,100px); align-items: center;
+  padding: clamp(35px,5vw,80px) max(6vw, calc((100vw - 1320px) / 2));
+  background: #f5ecd4; color: #203c28; border-top: 4px solid #bc8e49;
+}
+.phone-details h2 { margin: 0 0 20px; font: italic 700 clamp(30px,4vw,54px)/1.05 Georgia,serif; letter-spacing: -.04em; }
+.phone-details p { margin: 0 0 14px; font: 18px/1.65 Georgia,serif; }
+.phone-directory { padding: 24px 28px; border: 1px solid #957f52; background: #193c29; color: #f9e9c8; border-radius: 7px; box-shadow: 0 6px 12px #05251520; }
+.phone-directory h3 { margin: 0 0 10px; font-size: 25px; }
+.phone-direct-email { font: 700 15px/1.4 Arial,sans-serif; text-decoration: underline !important; overflow-wrap: anywhere; }
+.phone-directory nav { display: grid; gap: 8px; margin: 22px 0 0; }
+.phone-directory nav a { display: flex; justify-content: space-between; gap: 8px; border: 1px solid #b79862; padding: 10px 12px; font: 700 14px/1.4 Arial,sans-serif; }
+.phone-directory nav a:hover { background: #30583d; }
+.phone-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 5%;
+  border-top: 2px solid #bc8e49; background: #142637; color: #f8eccf; font: bold 13px/1.4 Arial,sans-serif;
+}
+.payphone-page .phone-footer button { padding: 0; font: inherit; border: 0; background: none; color: inherit; }
+@media(max-width: 1050px) {
+  .payphone-page .phone-nav { grid-template-columns: 1fr auto; gap: 10px; }
+  .phone-nav nav { grid-column: 1/-1; justify-content: center; gap: 24px; }
+  .phone-station { grid-template-columns: 42% 58%; padding-right: 25px; }
+  .phone-paper { padding: 24px 24px 21px; }
+  .phone-paper label { font-size: 17px; }
+}
+@media(max-width: 760px) {
+  .payphone-page .phone-nav { padding: 11px 16px; min-height: 78px; font-size: 11px; }
+  .phone-nav .phone-brand { font-size: 17px; letter-spacing: .08em; }
+  .phone-nav nav { justify-content: space-between; gap: 12px; }
+  .phone-nav nav a { font-size: 10px; }
+  .phone-station { display: block; min-height: 0; padding: 0 15px 26px; background-image: none; background-color: #173625; }
+  .phone-scene { margin: 0 -15px; height: clamp(350px,111vw,540px); background-image: var(--phone-photo); background-size: auto 100%; background-position: 10% center; background-repeat: no-repeat; }
+  .phone-plaque { margin: -10px auto 0; padding: 18px; border-radius: 30px 30px 20px 20px; max-width: 580px; }
+  .phone-paper { border-radius: 20px 20px 10px 10px; padding: 24px 20px 20px; }
+  .phone-heading { margin-bottom: 23px; }
+  .payphone-page .phone-heading h1 { font-size: clamp(35px,9.3vw,56px); }
+  .phone-heading p { line-height: 1.25; font-size: clamp(16px,4.3vw,24px); gap: 8px; }
+  .phone-fields-row { grid-template-columns: 1fr; gap: 0; }
+  .phone-paper label { margin-bottom: 15px; }
+  .phone-details { display: grid; grid-template-columns: 1fr; padding: 32px 23px; gap: 20px; }
+  .phone-details p { font-size: 16px; }
+  .phone-form-submit button { min-height: 48px; }
+  .phone-email { gap: 6px; }
+}
+@media(max-width: 360px) {
+  .payphone-page .phone-nav { padding: 10px; }
+  .phone-nav .phone-brand { font-size: 15px; }
+  .phone-station { padding-inline: 11px; }
+  .phone-scene { margin-inline: -11px; }
+  .phone-plaque { padding: 13px; }
+  .phone-paper { padding: 22px 16px 18px; }
+  .phone-screw { transform: scale(.75); }
+  .screw-tl,.screw-tr { top: 8px; }
+  .screw-bl,.screw-br { bottom: 8px; }
+  .screw-tl,.screw-bl { left: 8px; }
+  .screw-tr,.screw-br { right: 8px; }
+}
+@media(prefers-reduced-motion: reduce) { .payphone-page *, .payphone-page *::before, .payphone-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+/* Keep the complete telephone station in view on ordinary laptop displays. */
+@media (min-width: 761px) and (max-height: 950px) {
+  .phone-station { padding-top: 25px; padding-bottom: 26px; }
+  .phone-plaque { padding: clamp(17px,1.55vw,24px); }
+  .phone-paper { padding-top: 24px; padding-bottom: 21px; }
+  .phone-heading { margin-bottom: 19px; }
+  .payphone-page .phone-heading h1 { font-size: clamp(34px,4.15vw,65px); }
+  .phone-paper label { margin-bottom: 12px; }
+  .payphone-page .phone-paper :is(input,select,textarea) { margin-top: 5px; padding-block: 8px; min-height: 39px; }
+  .payphone-page .phone-paper textarea { height: 112px; min-height: 100px; }
+  .phone-email { margin-top: 15px; }
+}
