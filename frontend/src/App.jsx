@@ -1,3 +1,4 @@
+import { BACKROOM_ENABLED } from './features'
 import Backroom from './pages/Backroom'
 import { useEffect, useRef, useState } from 'react'
 import Projects from './pages/Projects'
@@ -177,7 +178,7 @@ function PortfolioRoutes() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/art" element={<Art />} />
-          <Route path="/backroom" element={<Backroom />} />
+          {BACKROOM_ENABLED && <Route path="/backroom" element={<Backroom />} />}
           <Route path="/bio" element={<Navigate to="/about" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
