@@ -1,0 +1,179 @@
+/* Only the existing payment panel gets an interactive overlay. */
+.br-coin-mechanism {
+  position: relative;
+  border: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  color: #142e3d;
+  touch-action: manipulation;
+  cursor: pointer;
+  padding: 0;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.br-coin-photo {
+  position: absolute;
+  left: 83.35%;
+  top: 12.15%;
+  width: 8.25%;
+  height: 52.5%;
+  z-index: 11;
+  border-radius: 6px;
+}
+.br-coin-mechanism:focus-visible { outline: 3px solid #f8dd99; outline-offset: 3px; }
+.br-coin-mechanism:disabled { cursor: default; }
+.br-slot-target {
+  position: absolute;
+  left: 26%;
+  top: 4%;
+  width: 49%;
+  height: 15%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.br-coin-screen {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .12em;
+  left: 16%; top: 38.7%; width: 69%; height: 10.5%;
+  border-radius: 2px;
+  color: #203b4c;
+  background: linear-gradient(#e3f1f7, #bccedb);
+  box-shadow: inset 0 1px 2px #48586180, 0 0 1px #dfedff;
+  white-space: nowrap;
+  line-height: 1;
+  transition: filter .18s, box-shadow .18s;
+}
+.br-coin-screen strong {
+  font-size: clamp(7px, 11.5cqw, 20px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+}
+.br-coin-screen small {
+  font-size: clamp(5px, 6.2cqw, 12px);
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+.br-credit-screen {
+  position: absolute;
+  left: 36.5%; top: 75%; width: 45%; height: 4.6%;
+  display: grid; place-items: center;
+  font: 700 clamp(5px, 7cqw, 13px)/1 monospace;
+  letter-spacing: -.04em;
+  background: linear-gradient(#a2be34,#739e10);
+  color: #202d0a;
+  box-shadow: inset 0 1px 2px #20360f88;
+}
+.br-coin-mechanism:hover:not(:disabled) .br-coin-screen,
+.br-coin-mechanism:focus-visible .br-coin-screen {
+  filter: brightness(1.12);
+  box-shadow: 0 0 12px #d9f4ff94, inset 0 1px 2px #48586180;
+}
+/* Portrait cabinet and a safe alternative on cropped desktop photo layouts. */
+.br-coin-compact {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 290px);
+  min-height: 77px;
+  margin: 12px auto 2px;
+  padding: 9px 12px;
+  background: linear-gradient(132deg,#bdb2a3,#8c7e70 31%,#b5a89a 67%,#75695d);
+  border: 2px solid #e1d4c5;
+  box-shadow: inset 0 0 0 2px #6e6357, 0 3px 8px #0008;
+  border-radius: 6px;
+}
+.br-coin-compact .br-slot-target {
+  position: relative; left: auto; top: auto; width: 43px; height: 43px;
+  background: linear-gradient(145deg,#e4d8ca,#7d7063);
+  border: 3px solid #635a51;
+  box-shadow: inset 0 0 0 2px #d6c5b5, 0 2px 2px #0007;
+}
+.br-coin-compact .br-slot-target::after {
+  content: ''; position: absolute; left: 47%; top: 13%; width: 6%; height: 74%;
+  background: #1c1917; box-shadow: 1px 0 #d4c5b6;
+}
+.br-coin-compact .br-coin-screen {
+  position: static; width: auto; height: auto; padding: 8px 6px; gap: 4px;
+}
+.br-coin-compact .br-coin-screen strong { font-size: 16px; letter-spacing: .035em; }
+.br-coin-compact .br-coin-screen small { font-size: 9px; letter-spacing: .065em; }
+.br-coin-compact .br-credit-screen {
+  position: static; width: auto; height: auto; grid-column: 2; font-size: 10px;
+  padding: 4px; margin-top: -5px;
+}
+/* The photograph is centered and cropped on intermediate aspect ratios.
+   Move the genuine-looking compact mechanism to the visible viewport edge. */
+@media (max-aspect-ratio: 31/20), (min-aspect-ratio: 23/10) {
+  .br-coin-photo {
+    position: fixed; left: auto; top: auto; right: 12px; bottom: 12px;
+    width: 182px; height: 75px; padding: 8px; border: 2px solid #d6c4ac;
+    border-radius: 6px; background: linear-gradient(125deg,#b7ac9e,#776959,#b7ac9e);
+    box-shadow: 0 3px 9px #000a; z-index: 80;
+  }
+  .br-coin-photo .br-slot-target {
+    left: 7%; top: 18%; width: 23%; height: 57%;
+    background: linear-gradient(140deg,#ddcdbb,#766a5d); border: 2px solid #544940;
+  }
+  .br-coin-photo .br-slot-target::after {
+    content: ''; position: absolute; left: 45%; top: 12%; width: 9%; height: 76%; background: #181615;
+  }
+  .br-coin-photo .br-coin-screen { left: 34%; top: 13%; width: 61%; height: 51%; }
+  .br-coin-photo .br-coin-screen strong { font-size: 12px; }
+  .br-coin-photo .br-coin-screen small { font-size: 7px; }
+  .br-coin-photo .br-credit-screen { left: 34%; top: 70%; width: 61%; height: 18%; font-size: 9px; }
+}
+.br-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.br-entry-dialog {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; overflow: hidden; border: none; background: transparent; color: #f0dfb4;
+}
+.br-entry-dialog::backdrop { background: transparent; }
+.br-entry-coin {
+  position: absolute; z-index: 3; top: var(--coin-y); left: var(--coin-x);
+  width: var(--coin-size); aspect-ratio: 1; display: grid; place-items: center;
+  transform-style: preserve-3d; border: 3px ridge #dbd6cb; border-radius: 50%;
+  background: radial-gradient(circle at 28% 24%, #fff8e5,#a59e92 45%,#66615a 85%);
+  box-shadow: inset 0 0 0 2px #746c61,0 5px 10px #0008;
+  color: #4c453d; text-shadow: 0 1px #f7f0d9; font: 800 clamp(12px,2.4vw,24px)/1 Georgia,serif;
+  animation: br-insert .98s cubic-bezier(.33,.1,.4,1) both;
+}
+.br-entry-coin small { font-size: .55em; }
+@keyframes br-insert {
+  0% { transform: translate(calc(-50% - 100px),calc(-50% + 85px)) rotateY(-40deg) scale(1.65); opacity: 1; }
+  55% { transform: translate(-50%,-50%) rotateY(0) scale(1); opacity: 1; }
+  92%,100% { transform: translate(-50%,-50%) rotateY(90deg) scale(.72); opacity: 0; }
+}
+.br-entry-dim { position: absolute; inset: 0; background: #03080f; animation: br-dim .55s .85s both; }
+@keyframes br-dim { from { opacity:0; } to { opacity:.75; } }
+.br-entry-shutter {
+  position: absolute; z-index: 4; top: 0; bottom: 0; width: 51%;
+  background: repeating-linear-gradient(0deg,#17191a 0px,#3d4141 12px,#535353 13px,#26292a 15px,#151819 17px,#24292c 31px);
+  box-shadow: inset 0 0 100px #000a;
+  animation: br-shut .85s 1.05s cubic-bezier(.55,.05,.45,1) both;
+}
+.br-entry-left { left: 0; border-right: 5px solid #b3a58c; --off: -101%; }
+.br-entry-right { right: 0; border-left: 5px solid #b3a58c; --off: 101%; }
+@keyframes br-shut { from { transform: translateX(var(--off)); } to { transform: translateX(0); } }
+.br-entry-message {
+  position: absolute; z-index: 5; left: 50%; top: 50%; width: min(88%, 480px);
+  transform: translate(-50%,-50%); display: grid; justify-items: center; gap: 10px;
+  border: 2px solid #a89977; padding: 24px 18px;
+  background: #151a19; box-shadow: 0 0 0 4px #302a21,0 10px 35px #000;
+  font: 700 12px/1.2 monospace; letter-spacing: .16em;
+  animation: br-access .3s 1.85s both;
+}
+.br-entry-message strong { font-size: clamp(23px,6vw,42px); color: #cde28f; letter-spacing: .01em; text-shadow: 0 0 14px #a8ce5570; }
+@keyframes br-access { from { opacity:0; } to { opacity:1; } }
+.br-entry-cancel {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 6;
+  font: 700 13px/1.2 Arial,sans-serif; color: #f2e5ce; background: #17212a;
+  border: 1px solid #b7a58a; border-radius: 4px; padding: 10px 13px; cursor: pointer;
+}
+.br-entry-cancel span { color:#aab5bc; margin-left: 6px; font-size: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .br-coin-screen { transition: none; }
+}

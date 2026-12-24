@@ -1,3 +1,4 @@
+import BackroomEntrance from './BackroomEntrance'
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
@@ -274,6 +275,7 @@ function MobileMachine({ selected, onSelect, compartment, soundEnabled, onToggle
           ))}
         </div>
       </div>
+      <BackroomEntrance compact disabled={Boolean(selected)} soundEnabled={soundEnabled} />
       <div className="mobile-dispenser" ref={compartment} aria-hidden="true">
         <span className="mobile-dispenser-inner" />
         <motion.div
@@ -466,6 +468,7 @@ export default function VendingMachine({ onBottleNavigate }) {
       ) : (
         <div className="vending-machine">
           <img src={machine} className="machine-image" alt="Pepsi vending machine" draggable={false} />
+          <BackroomEntrance disabled={Boolean(selected || externalFallback)} soundEnabled={soundEnabled} />
 
           {bottles.map(bottle => (
             <div
